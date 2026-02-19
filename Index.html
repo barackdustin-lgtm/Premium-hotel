@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mpeketoni Premium Butchery</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;}
+body{background:#0f0f0f;color:white;overflow-x:hidden;}
+
+/* NAVBAR */
+nav{position:fixed;width:100%;padding:15px 10%;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.7);backdrop-filter:blur(10px);z-index:1000;}
+nav h1{color:#d4af37;display:flex;align-items:center;gap:15px;}
+nav h1 img{height:50px;}
+nav ul{display:flex;list-style:none;gap:30px;}
+nav ul li{cursor:pointer;transition:0.3s;}
+nav ul li:hover{color:#d4af37;}
+
+/* HERO */
+.hero{height:100vh;background:linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),url('images/pizza.jpg') no-repeat center center/cover;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+.hero-content{z-index:2;animation:fadeZoom 2s ease forwards;}
+.hero h2{font-size:65px;color:#d4af37;animation:textPulse 3s ease-in-out infinite;}
+.hero p{margin-top:20px;font-size:22px;animation:fadeUp 2s ease forwards 0.5s;}
+.btn{margin-top:30px;padding:15px 40px;border:none;background:#d4af37;color:black;font-weight:bold;border-radius:40px;cursor:pointer;transition:0.4s;}
+.btn:hover{background:white;transform:scale(1.1);}
+
+/* OWNER WELCOME */
+.owner-section{padding:120px 10%;display:flex;align-items:center;gap:50px;flex-wrap:wrap;background:#111;border-radius:25px;margin:50px 10%;opacity:0;transform:translateY(40px);transition:1s;}
+.owner-section.show{opacity:1;transform:translateY(0);}
+.owner-section img{border-radius:20px;width:300px;height:auto;object-fit:cover;}
+.owner-content h3{color:#d4af37;font-size:35px;margin-bottom:20px;}
+.owner-content p{font-size:18px;line-height:1.6;}
+
+/* SIGNATURE */
+.signature{padding:120px 10%;text-align:center;}
+.signature h2{font-size:45px;color:#d4af37;margin-bottom:70px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;}
+.card{background:#1a1a1a;border-radius:25px;overflow:hidden;transition:0.5s;opacity:0;transform:translateY(40px);}
+.card.show{opacity:1;transform:translateY(0);animation:floatCard 3s ease-in-out infinite alternate;}
+.card img{width:100%;height:320px;object-fit:cover;transition:0.6s;}
+.card:hover img{transform:scale(1.1) rotate(1deg);}
+.card-content{padding:25px;}
+.card h3{color:#d4af37;}
+.price{margin-top:10px;font-weight:bold;}
+
+/* MENU */
+.menu{padding:120px 10%;background:#111;text-align:center;}
+.menu h2{font-size:45px;color:#d4af37;margin-bottom:60px;}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;}
+.menu-item{background:#1f1f1f;padding:25px;border-radius:20px;transition:0.4s;opacity:0;transform:translateY(40px);}
+.menu-item.show{opacity:1;transform:translateY(0);transition:0.8s;}
+.menu-item:hover{background:#d4af37;color:black;transform:scale(1.05);box-shadow:0 0 20px #d4af37,0 0 40px #d4af37 inset;}
+.menu-item label{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.menu-item input{width:60px;border-radius:10px;padding:5px;}
+
+/* LIVE CART */
+#cartSummary{flex:0.35;min-width:250px;background:#1f1f1f;padding:20px;border-radius:20px;}
+#cartSummary h3{text-align:center;color:#d4af37;}
+#cartSummary ul{list-style:none;padding:0;}
+#cartSummary ul li{padding:10px 0;border-bottom:1px solid #333;font-size:16px;}
+#cartSummary ul li:last-child{border-bottom:none;}
+#cartTotal{font-weight:bold;}
+
+/* FULL MENU LIST BELOW GRID */
+.menu-list ul{list-style:none;padding:20px;max-width:700px;margin:0 auto;}
+.menu-list ul li{padding:10px 0;border-bottom:1px solid #333;font-size:18px;text-align:center;}
+.menu-list ul li:last-child{border-bottom:none;}
+
+/* ORDER FORM */
+.order-form-section{padding:80px 10%;background:#111;border-radius:25px;margin:50px 10%;text-align:center;}
+.order-form-section h2{color:#d4af37;margin-bottom:40px;}
+.order-form-section form{display:grid;gap:20px;max-width:600px;margin:0 auto;}
+.order-form-section input, .order-form-section textarea{padding:15px;border-radius:15px;border:none;width:100%;font-size:16px;}
+.order-form-section button{padding:15px;background:#d4af37;color:black;font-weight:bold;border:none;border-radius:50px;cursor:pointer;transition:0.4s;}
+.order-form-section button:hover{background:white;transform:scale(1.05);}
+
+/* MPESA BUTTON */
+#mpesaPayBtn{margin-top:10px;background:#28a745;color:white;font-weight:bold;cursor:pointer;transition:0.4s;}
+#mpesaPayBtn:hover{background:#1e7e34;transform:scale(1.05);}
+
+/* FOOTER */
+footer{padding:40px;text-align:center;background:black;color:gray;}
+
+/* CAROUSEL */
+.carousel{padding:120px 10%;text-align:center;opacity:0;transform:translateY(40px);transition:1s;}
+.carousel.show{opacity:1;transform:translateY(0);}
+.carousel h2{font-size:45px;color:#d4af37;margin-bottom:40px;}
+.carousel-container{position:relative;overflow:hidden;border-radius:25px;}
+.carousel-slide{display:flex;transition:transform 0.8s ease-in-out;}
+.carousel-slide img{width:100%;min-width:100%;border-radius:25px;}
+.prev,.next{position:absolute;top:50%;transform:translateY(-50%);font-size:40px;background:rgba(0,0,0,0.5);color:white;border:none;padding:10px 15px;border-radius:50%;cursor:pointer;z-index:10;}
+.prev:hover,.next:hover{background:#d4af37;color:black;}
+
+/* FLOATING BUTTONS */
+.order-btn-container{position:fixed;bottom:30px;right:30px;display:flex;flex-direction:column;gap:10px;z-index:1000;}
+.order-btn{background:#d4af37;color:black;padding:15px 25px;font-weight:bold;border-radius:50px;text-align:center;box-shadow:0 0 20px #d4af37,0 0 40px #d4af37 inset;animation:glow 2s ease-in-out infinite alternate;text-decoration:none;transition:0.4s;}
+.order-btn:hover{background:white;transform:scale(1.1);box-shadow:0 0 30px #d4af37,0 0 50px #d4af37 inset;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(60px);}to{opacity:1;transform:translateY(0);}}
+@keyframes floatCard{0%{transform:translateY(0);}50%{transform:translateY(-10px);}100%{transform:translateY(0);}}
+@keyframes fadeZoom{0%{opacity:0;transform:scale(0.9);}100%{opacity:1;transform:scale(1);}}
+@keyframes textPulse{0%{transform:scale(1);}50%{transform:scale(1.05);}100%{transform:scale(1);}}
+@keyframes glow{0%{box-shadow:0 0 20px #d4af37,0 0 40px #d4af37 inset;}100%{box-shadow:0 0 30px #d4af37,0 0 50px #d4af37 inset;}}
+
+@media(max-width:900px){.hero h2{font-size:40px;}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h1><img src="images/logo.png" alt="Mpeketoni Premium Butchery Logo" /> Mpeketoni Premium Butchery</h1>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#signature">Signature</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#hotel">Hotel</a></li>
+        <li><a href="#order">Order</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h2>Mpeketoni Premium Butchery</h2>
+        <p>Premium Meat • Italian Pizza • Fresh Juices</p>
+        <button class="btn" id="exploreMenuBtn">Explore Menu</button>
+    </div>
+</section>
+
+<!-- OWNER WELCOME -->
+<section class="owner-section" id="owner">
+    <img src="images/owner.jpg" alt="CEO Charles Munyi">
+    <div class="owner-content">
+        <h3>Charles Munyi – CEO</h3>
+        <p>Welcome to Mpeketoni Premium Butchery! We serve the freshest meats, pizzas, and drinks. I personally recommend our signature beef steak and Italian pizza. Enjoy our hotel facilities and delicious meals!</p>
+    </div>
+</section>
+
+<!-- SIGNATURE -->
+<section class="signature" id="signature">
+    <h2>Signature Specialties</h2>
+    <div class="grid">
+        <div class="card"><img src="images/steak.jpg" alt="Premium Steak"><div class="card-content"><h3>Premium Beef Steak</h3><div class="price">KES 1,200 / kg</div></div></div>
+        <div class="card"><img src="images/pizza.jpg" alt="Italian Pizza"><div class="card-content"><h3>Italian Pizza</h3><div class="price">KES 1,000</div></div></div>
+        <div class="card"><img src="images/bbq.jpg" alt="BBQ Chicken"><div class="card-content"><h3>BBQ Chicken</h3><div class="price">KES 950</div></div></div>
+    </div>
+</section>
+
+<!-- MENU WITH LIVE CART -->
+<section class="menu" id="menu">
+    <h2>Full Menu</h2>
+    <div style="display:flex;gap:30px;flex-wrap:wrap;justify-content:center;">
+        <div class="menu-grid" id="menuGrid" style="flex:1;min-width:300px;"></div>
+        <div id="cartSummary">
+            <h3>Your Cart</h3>
+            <ul id="cartItems"></ul>
+            <h4 style="color:#d4af37; text-align:center; margin-top:15px;">Total: KES <span id="cartTotal">0</span></h4>
+        </div>
+    </div>
+
+    <!-- Full menu list below -->
+    <div class="menu-list">
+      <h3 style="color:#d4af37; text-align:center; margin-top:50px;">Complete Food List</h3>
+      <ul>
+        <li>BBQ Chicken - KES 950</li>
+        <li>Grilled Goat Meat - KES 1100 / kg</li>
+        <li>Beef Burger Deluxe - KES 800</li>
+        <li>Chicken Wings - KES 700</li>
+        <li>Fries & Sausages - KES 600</li>
+        <li>Chapati & Beef Stew - KES 500</li>
+        <li>Italian Pizza - KES 1000</li>
+        <li>Pilau - KES 500</li>
+        <li>Nyama Choma - KES 1000</li>
+        <li>Fresh Mango Juice - KES 350</li>
+        <li>Passion Juice - KES 350</li>
+        <li>Pineapple Juice - KES 350</li>
+        <li>Strawberry Smoothie - KES 450</li>
+        <li>Latte - KES 400</li>
+        <li>Cappuccino - KES 400</li>
+      </ul>
+    </div>
+</section>
+
+<!-- HOTEL CAROUSEL -->
+<section class="carousel" id="hotel">
+    <h2>Our Hotel</h2>
+    <div class="carousel-container">
+        <div class="carousel-slide">
+            <img src="images/hotel1.jpg" alt="Hotel View 1">
+            <img src="images/hotel2.jpg" alt="Hotel View 2">
+        </div>
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+    </div>
+</section>
+
+<!-- ORDER FORM -->
+<section class="order-form-section" id="order">
+<h2>Place Your Order</h2>
+<form id="orderForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="tel" id="phone" placeholder="Phone Number" required>
+    <textarea id="address" placeholder="Delivery Address" rows="3" required></textarea>
+    <h3>Select Items & Quantities:</h3>
+    <div id="orderMenuItems"></div>
+    <button type="submit">Send Order via WhatsApp</button>
+    <button type="button" id="mpesaPayBtn">Pay via MPESA</button>
+</form>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">Contact: 0741 979077 | Email: charlesmunyi90@gmail.com <br> © 2026 Mpeketoni Premium Butchery | All Rights Reserved</footer>
+
+<!-- FLOATING ORDER BUTTONS -->
+<div class="order-btn-container">
+  <a href="#order" class="order-btn">Order Now</a>
+</div>
+
+<script>
+// Menu Data
+const menuItemsData = [
+{name:"BBQ Chicken", price:950},{name:"Grilled Goat Meat", price:1100},{name:"Beef Burger Deluxe", price:800},
+{name:"Chicken Wings", price:700},{name:"Fries & Sausages", price:600},{name:"Chapati & Beef Stew", price:500},
+{name:"Italian Pizza", price:1000},{name:"Pilau", price:500},{name:"Nyama Choma", price:1000},
+{name:"Fresh Mango Juice", price:350},{name:"Passion Juice", price:350},{name:"Pineapple Juice", price:350},
+{name:"Strawberry Smoothie", price:450},{name:"Latte", price:400},{name:"Cappuccino", price:400}
+];
+
+// Populate menu grid & order form
+const menuGrid = document.getElementById("menuGrid");
+const orderMenu = document.getElementById("orderMenuItems");
+menuItemsData.forEach(item=>{
+    const div=document.createElement("div");
+    div.classList.add("menu-item");
+    div.innerHTML=`<label>${item.name} - KES ${item.price} <input type="number" min="0" value="0" data-name="${item.name}" data-price="${item.price}"></label>`;
+    menuGrid.appendChild(div);
+
+    const div2=document.createElement("div");
+    div2.classList.add("menu-item");
+    div2.innerHTML=`<label>${item.name} - KES ${item.price} <input type="number" min="0" value="0" data-name="${item.name}" data-price="${item.price}"></label>`;
+    orderMenu.appendChild(div2);
+});
+
+// Live Cart
+const cartItems=document.getElementById("cartItems");
+const cartTotal=document.getElementById("cartTotal");
+function updateCart(){
+    const inputs=document.querySelectorAll("#menuGrid input");
+    let total=0;
+    cartItems.innerHTML="";
+    inputs.forEach(input=>{
+        const qty=parseInt(input.value);
+        if(qty>0){
+            const li=document.createElement("li");
+            li.textContent=`${qty} x ${input.dataset.name} - KES ${qty*input.dataset.price}`;
+            cartItems.appendChild(li);
+            total+=qty*input.dataset.price;
+        }
+    });
+    cartTotal.textContent=total;
+}
+document.querySelectorAll("#menuGrid input").forEach(input=>input.addEventListener("input",updateCart));
+
+// WhatsApp Order
+document.getElementById("orderForm").addEventListener("submit", e=>{
+    e.preventDefault();
+    const name=document.getElementById("name").value;
+    const phone=document.getElementById("phone").value;
+    const address=document.getElementById("address").value;
+    let message=`Hello, I am ${name}, I want to order:\n`;
+    document.querySelectorAll("#orderMenuItems input").forEach(input=>{
+        const qty=parseInt(input.value);
+        if(qty>0){message+=`${qty} x ${input.dataset.name} - KES ${qty*input.dataset.price}\n`;}
+    });
+    message+=`Delivery Address: ${address}\nPhone: ${phone}`;
+    window.open(`https://wa.me/254741979077?text=${encodeURIComponent(message)}`);
+});
+
+// MPESA Payment
+document.getElementById("mpesaPayBtn").addEventListener("click", ()=>{
+    let total = parseInt(cartTotal.textContent);
+    if(total === 0){ alert("Your cart is empty!"); return; }
+    let message = `To pay KES ${total} via MPESA, use Paybill 123456, Account: YourName.\n` +
+                  `Or dial *150*00# to pay manually.`;
+    window.location.href = `tel:*150*00*${total}#`;
+    alert(message);
+});
+
+// Explore Menu Button Scroll
+document.getElementById("exploreMenuBtn").addEventListener("click",()=>{
+    document.getElementById("menu").scrollIntoView({behavior:"smooth"});
+});
+
+// Scroll Animation
+const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("show");}});
+},{threshold:0.2});
+document.querySelectorAll(".owner-section, .card, .menu-item, .carousel").forEach(el=>observer.observe(el));
+
+// Carousel
+let slideIndex=0;
+const slides=document.querySelector(".carousel-slide");
+const totalSlides=slides.children.length;
+function showSlide(index){slides.style.transform=`translateX(-${index*100}%)`;}
+document.querySelector(".next").addEventListener("click",()=>{slideIndex=(slideIndex+1)%totalSlides;showSlide(slideIndex);});
+document.querySelector(".prev").addEventListener("click",()=>{slideIndex=(slideIndex-1+totalSlides)%totalSlides;showSlide(slideIndex);});
+</script>
+
+</body>
+</html>
